@@ -6,7 +6,6 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
-  server: {
     proxy: {
       '/api': {
         target: 'http://localhost:3000',
@@ -23,8 +22,7 @@ export default defineConfig({
             console.log('Received Response from the Target:', proxyRes.statusCode, req.url);
           });
         },
-      }
-    }
-  }
-}
-})
+      },
+    },
+  },
+});

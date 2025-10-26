@@ -31,7 +31,7 @@ const main = async () => {
 main();
 
 // Create User - FIXED with better error handling
-app.post("/api/users", async (req, res) => {
+app.post("/api/auth/users", async (req, res) => {
   try {
     console.log('Request received at /users');
     console.log('Request body:', req.body); // Debug log
