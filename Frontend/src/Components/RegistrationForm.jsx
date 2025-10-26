@@ -1,6 +1,5 @@
 
 import { useForm } from 'react-hook-form';
-const backendUrl = "http://locolhost:3000/api"
 import axios from 'axios'
 
 const RegistrationForm = () => {
@@ -12,34 +11,34 @@ const RegistrationForm = () => {
   } = useForm();
 
   // Mock API function - replace with your actual API call
-//   const registerUser = async (userData) => {
-//     // Simulate API delay
-//     await new Promise(resolve => setTimeout(resolve, 2000));
-    
-//     // This is where you'd make your actual API call
-//     // const response = await fetch('https://your-api-endpoint.com/register', {
-//     //   method: 'POST',
-//     //   headers: {
-//     //     'Content-Type': 'application/json',
-//     //   },
-//     //   body: JSON.stringify(userData),
-//     // });
+  //   const registerUser = async (userData) => {
+  //     // Simulate API delay
+  //     await new Promise(resolve => setTimeout(resolve, 2000));
 
-//     if (!response.ok) {
-//       throw new Error('Registration failed');
-//     }
+  //     // This is where you'd make your actual API call
+  //     // const response = await fetch('https://your-api-endpoint.com/register', {
+  //     //   method: 'POST',
+  //     //   headers: {
+  //     //     'Content-Type': 'application/json',
+  //     //   },
+  //     //   body: JSON.stringify(userData),
+  //     // });
 
-//     return response.json();
-//   };
+  //     if (!response.ok) {
+  //       throw new Error('Registration failed');
+  //     }
+
+  //     return response.json();
+  //   };
 
   const onSubmit = async (data) => {
     try {
       console.log('Form data:', data);
-      let response = await axios.post(`http://locolhost:3000/api/users`, data)
+      let response = await axios.post(`/api/auth/users`, data)
       console.log(`This is your data ${response}`)
       alert('Registration successful!');
       reset();
-      
+
     } catch (error) {
       console.error('Registration error:', error);
       alert('Registration failed. Please try again.');
@@ -61,9 +60,8 @@ const RegistrationForm = () => {
             </label>
             <input
               type="text"
-              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                errors.name ? 'border-red-500' : 'border-gray-300'
-              }`}
+              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${errors.name ? 'border-red-500' : 'border-gray-300'
+                }`}
               placeholder="Enter your full name"
               {...register('name', {
                 required: 'Name is required',
@@ -85,9 +83,8 @@ const RegistrationForm = () => {
             </label>
             <input
               type="email"
-              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                errors.email ? 'border-red-500' : 'border-gray-300'
-              }`}
+              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${errors.email ? 'border-red-500' : 'border-gray-300'
+                }`}
               placeholder="Enter your email"
               {...register('email', {
                 required: 'Email is required',
@@ -109,9 +106,8 @@ const RegistrationForm = () => {
             </label>
             <input
               type="password"
-              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                errors.password ? 'border-red-500' : 'border-gray-300'
-              }`}
+              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${errors.password ? 'border-red-500' : 'border-gray-300'
+                }`}
               placeholder="Create a password"
               {...register('password', {
                 required: 'Password is required',
@@ -133,11 +129,10 @@ const RegistrationForm = () => {
             </label>
             <input
               type="tel"
-              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                errors.phone ? 'border-red-500' : 'border-gray-300'
-              }`}
+              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${errors.phone ? 'border-red-500' : 'border-gray-300'
+                }`}
               placeholder="Enter your phone number"
-              {...register('phone', {
+              {...register('number', {
                 required: 'Phone number is required',
                 pattern: {
                   value: /^\+?[\d\s-()]{10,}$/,
@@ -157,9 +152,8 @@ const RegistrationForm = () => {
             </label>
             <input
               type="number"
-              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                errors.age ? 'border-red-500' : 'border-gray-300'
-              }`}
+              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${errors.age ? 'border-red-500' : 'border-gray-300'
+                }`}
               placeholder="Enter your age"
               {...register('age', {
                 required: 'Age is required',
@@ -182,9 +176,8 @@ const RegistrationForm = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className={`w-full py-2 px-4 bg-blue-600 text-white font-semibold rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors ${
-              isSubmitting ? 'opacity-50 cursor-not-allowed' : ''
-            }`}
+            className={`w-full py-2 px-4 bg-blue-600 text-white font-semibold rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors ${isSubmitting ? 'opacity-50 cursor-not-allowed' : ''
+              }`}
           >
             {isSubmitting ? (
               <div className="flex items-center justify-center">
